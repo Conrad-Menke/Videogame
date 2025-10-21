@@ -4,7 +4,6 @@ Eye-Controlled Maze Game
 Hauptprogramm das Eye-Tracking und Spiel verbindet
 """
 
-import cv2
 import pygame
 from eye_tracker import EyeTracker
 from maze_game import MazeGame
@@ -26,10 +25,10 @@ def main():
     print("- Erreiche den grünen Kreis um zu gewinnen")
     print("- R: Spiel neustarten")
     print("- Q oder ESC: Beenden")
-    print("\nViel Spaß!\n")
+    print("\nHinweis: Kamera-Feed wird nicht angezeigt (opencv-headless)")
+    print("Viel Spaß!\n")
 
     running = True
-    show_camera = True
 
     try:
         while running:
@@ -43,10 +42,6 @@ def main():
             game.draw()
             game.tick(60)
 
-            # Kamera-Feed anzeigen (optional)
-            if camera_frame is not None and show_camera:
-                cv2.imshow('Eye Tracker', camera_frame)
-
             # Event-Handling
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -56,16 +51,6 @@ def main():
                         running = False
                     elif event.key == pygame.K_r:
                         game.reset()
-                    elif event.key == pygame.K_c:
-                        # Toggle Kamera-Anzeige
-                        show_camera = not show_camera
-                        if not show_camera:
-                            cv2.destroyAllWindows()
-
-            # OpenCV Event-Handling
-            key = cv2.waitKey(1) & 0xFF
-            if key == ord('q'):
-                running = False
 
     except KeyboardInterrupt:
         print("\nBeendet durch Benutzer")
